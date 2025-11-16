@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 1: Botón que cambia de color</title>
+    <style>
+        body { font-family: Arial, sans-serif; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; background-color: #f0f0f0; }
+        .container { text-align: center; padding: 20px; border-radius: 8px; background: white; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        h1 { margin-bottom: 30px; font-size: 1.5em; color: #333; }
+        
+        /* Estilos del botón */
+        #colorButton {
+            background-color: #2196F3; /* Empieza en azul */
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+            /* Aplicación de la transición suave con CSS [cite: 5] */
+            transition: background-color 0.4s ease; 
+        }
+        #colorButton:hover {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Ejercicio 1: Botón que cambia de color</h1>
+        <button id="colorButton" onclick="cambiarColor()">Haz clic para cambiar mi color</button>
+    </div>
+
+    <script>
+        // Lista de colores para el ciclo [cite: 4]
+        const colores = ['#E91E63', '#4CAF50', '#673AB7', '#2196F3']; 
+        let indiceColor = 0;
+
+        function cambiarColor() {
+            const boton = document.getElementById('colorButton');
+            
+            // Asigna el siguiente color de la lista [cite: 5]
+            boton.style.backgroundColor = colores[indiceColor]; 
+            
+            // Avanza al siguiente color. Si es el último, vuelve al inicio.
+            indiceColor = (indiceColor + 1) % colores.length;
+        }
+    </script>
+</body>
+</html>
